@@ -1,0 +1,27 @@
+<h2>Edit Profile</h2>
+
+<input id="name" placeholder="Name"><br>
+<input id="company" placeholder="Company"><br>
+<input id="skills" placeholder="Skills (comma separated)"><br>
+
+<button onclick="updateProfile()">Update</button>
+
+<script>
+const userId = "YOUR_USER_ID";
+
+function updateProfile() {
+    const data = {
+        name: document.getElementById("name").value,
+        company: document.getElementById("company").value,
+        skills: document.getElementById("skills").value.split(',')
+    };
+
+    fetch(`http://localhost:5000/users/${userId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(data => alert("Updated Successfully"));
+}
+</script>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f2ef;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0a66c2;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Profile Card */
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+        }
+
+        .profile-header img {
+            width: 80px;
+            border-radius: 50%;
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .role {
+            color: gray;
+        }
+
+        .info {
+            margin-top: 20px;
+        }
+
+        .info p {
+            margin: 8px 0;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #004182;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">My Network</div>
+
+<div class="container">
+    <div class="card">
+        
+        <div class="profile-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+            <div class="name" id="name"></div>
+            <div class="role" id="role"></div>
+        </div>
+
+        <div class="info">
+            <p><b>Email:</b> <span id="email"></span></p>
+            <p><b>Company:</b> <span id="company"></span></p>
+            <p><b>Skills:</b> <span id="skills"></span></p>
+        </div>
+
+        <button class="btn" onclick="goToEdit()">Edit Profile</button>
+    </div>
+</div>
+
+<script>
+const userId = "69ca481758f95840b2b06149";
+
+fetch(`http://localhost:5000/users/${userId}`)
+.then(res => res.json())
+.then(data => {
+    document.getElementById("name").innerText = data.name;
+    document.getElementById("role").innerText = data.role;
+    document.getElementById("email").innerText = data.email;
+    document.getElementById("company").innerText = data.company;
+    document.getElementById("skills").innerText = data.skills;
+});
+
+function goToEdit() {
+    window.location = "editProfile.html";
+}
+</script>
+
+</body>
+</html>
